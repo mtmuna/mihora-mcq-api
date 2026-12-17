@@ -1,0 +1,294 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MIHORA MCQ API",
+    "version": "1.0.0",
+    "description": "Free VU MCQs, 269224 MCQs, 435 subjects. 500 requests/day/key. Attribution required.",
+    "contact": {
+      "email": "hr@mihora.tech"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://mihora-mcq-api.hr-5aa.workers.dev"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    }
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Health (no key)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/subjects": {
+      "get": {
+        "summary": "All subjects",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached"
+          }
+        }
+      }
+    },
+    "/v1/subjects/{code}": {
+      "get": {
+        "summary": "One subject",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "CS201"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached"
+          }
+        }
+      }
+    },
+    "/v1/subjects/{code}/mcqs": {
+      "get": {
+        "summary": "Paginated MCQs",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "CS201"
+          },
+          {
+            "name": "term",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "midterm",
+                "finalterm"
+              ],
+              "default": "midterm"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached"
+          }
+        }
+      }
+    },
+    "/v1/subjects/{code}/quiz": {
+      "get": {
+        "summary": "Random quiz",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "CS201"
+          },
+          {
+            "name": "term",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "midterm",
+                "finalterm"
+              ],
+              "default": "midterm"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 28,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached"
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "summary": "Search in subject",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached"
+          }
+        }
+      }
+    },
+    "/v1/usage": {
+      "get": {
+        "summary": "Own usage",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached"
+          }
+        }
+      }
+    },
+    "/widget.js": {
+      "get": {
+        "summary": "Embeddable widget script",
+        "responses": {
+          "200": {
+            "description": "JavaScript"
+          }
+        }
+      }
+    }
+  }
+}
