@@ -14,10 +14,11 @@ Paste this into any web page and a ready quiz appears, with the
 ```html
 <script src="https://mihora-mcq-api.hr-5aa.workers.dev/widget.js"
   data-api-key="YOUR_API_KEY"
-  data-subject="CS201"
   data-term="midterm"
   data-count="10"></script>
 ```
+
+One tag gives access to **all 435 subjects** — students choose any subject (or mixed All Subjects) inside the widget. Optional `data-subject="CS201"` starts on a single subject.
 
 ## API quickstart
 

@@ -8,10 +8,11 @@ tag**. No build step, no framework needed.
 ```html
 <script src="https://mihora-mcq-api.hr-5aa.workers.dev/widget.js"
   data-api-key="YOUR_API_KEY"
-  data-subject="CS201"
   data-term="midterm"
   data-count="10"></script>
 ```
+
+One tag gives access to **all 435 subjects** — students choose any subject (or mixed All Subjects) inside the widget. Optional `data-subject="CS201"` starts on a single subject.
 
 Get a free API key: email **hr@mihora.tech** with your name + site link
 (500 requests/day free).
@@ -21,7 +22,7 @@ Get a free API key: email **hr@mihora.tech** with your name + site link
 | Attribute       | Values                   | Default   |
 |-----------------|--------------------------|-----------|
 | `data-api-key`  | your free API key        | required  |
-| `data-subject`  | VU subject code          | `CS201`   |
+| `data-subject` | Optional starting subject code; omit for all-subjects mode | *(all subjects)* |
 | `data-term`     | `midterm` \| `finalterm` | `midterm` |
 | `data-count`    | 1-50 questions           | `10`      |
 
