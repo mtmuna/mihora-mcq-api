@@ -140,3 +140,6 @@ Or use the npm client — see [docs/NPM.md)](NPM.md). Runnable examples live in
 
 Made in collaboration with [MIHORA VU Study](https://study.mihora.tech) —
 free VU past papers, MCQs and demo exams.
+
+## Catalog / discovery
+`GET /v1/catalog` — every subject with midterm/finalterm counts, totals, per-subject links and extraction examples (all-subjects quiz, subject MCQs, search, one-tag widget).

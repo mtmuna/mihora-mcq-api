@@ -289,6 +289,40 @@
           }
         }
       }
+    },
+    "/v1/catalog": {
+      "get": {
+        "summary": "Catalog: all subjects, per-term counts, extraction examples",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/quiz": {
+      "get": {
+        "summary": "Mixed quiz from all subjects",
+        "parameters": [
+          {
+            "name": "term",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "midterm",
+                "finalterm"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   }
 }
