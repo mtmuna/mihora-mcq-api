@@ -1,6 +1,7 @@
 {
   "info": {
     "name": "MIHORA MCQ API",
+    "description": "Free tier: 5,000 requests/day and 50,000 records/day per API key. Get a free key at https://study.mihora.tech/api/.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -26,6 +27,21 @@
         ],
         "url": {
           "raw": "{{base}}/v1/health"
+        }
+      }
+    },
+    {
+      "name": "Catalog",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/v1/catalog"
         }
       }
     },
@@ -90,6 +106,21 @@
       }
     },
     {
+      "name": "Mixed Quiz (all subjects)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/v1/quiz?term=midterm&count=10"
+        }
+      }
+    },
+    {
       "name": "Search",
       "request": {
         "method": "GET",
@@ -100,7 +131,7 @@
           }
         ],
         "url": {
-          "raw": "{{base}}/v1/search?q=pointer&subject=CS201"
+          "raw": "{{base}}/v1/search?q=pointer&subject=CS201&page=1&per_page=50"
         }
       }
     },

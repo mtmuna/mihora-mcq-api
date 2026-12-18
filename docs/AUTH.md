@@ -1,15 +1,16 @@
 # Accounts: sign up, sign in, manage your key
 
-Dashboard: https://mihora-mcq-api.hr-5aa.workers.dev/dashboard
-(linked from https://study.mihora.tech/api/)
+Dashboard: https://study.mihora.tech/api/dashboard/
+(sign up at https://study.mihora.tech/api/)
 
 ## Get a free key
 
 1. Sign up at https://study.mihora.tech/api/ with your name, email,
    website/app and use case, and set a password.
 2. We email you a 6-digit verification code. Enter it to verify your email.
-3. Your free API key (5,000 requests/day) is shown once — copy and save it.
-   Manage, regenerate or revoke it anytime in the dashboard.
+3. Your free API key (5,000 requests/day and 50,000 records/day) is shown
+   once — copy and save it. Manage, regenerate or revoke it anytime in
+   the dashboard.
 
 One key per email. Never share your key publicly; if it leaks, regenerate
 it in the dashboard.

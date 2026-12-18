@@ -3,9 +3,10 @@
   "info": {
     "title": "MIHORA MCQ API",
     "version": "1.0.0",
-    "description": "Free VU MCQs, 269224 MCQs, 435 subjects. 5,000 requests/day/key. Attribution required.",
+    "description": "Free VU MCQs, 269224 MCQs, 435 subjects. Free tier: 5,000 requests/day and 50,000 records/day per API key. Get a free key by signing up at https://study.mihora.tech/api/. Attribution required.",
     "contact": {
-      "email": "hr@mihora.tech"
+      "email": "hr@mihora.tech",
+      "url": "https://study.mihora.tech/api/"
     }
   },
   "servers": [
@@ -26,9 +27,38 @@
     "/v1/health": {
       "get": {
         "summary": "Health (no key)",
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/catalog": {
+      "get": {
+        "summary": "Catalog: all subjects, per-term counts, extraction examples",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Missing/invalid params"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
           }
         }
       }
@@ -46,6 +76,9 @@
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "Missing/invalid params"
+          },
           "401": {
             "description": "Missing/invalid key"
           },
@@ -53,7 +86,7 @@
             "description": "Not found"
           },
           "429": {
-            "description": "Daily limit reached"
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
           }
         }
       }
@@ -81,6 +114,9 @@
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "Missing/invalid params"
+          },
           "401": {
             "description": "Missing/invalid key"
           },
@@ -88,14 +124,14 @@
             "description": "Not found"
           },
           "429": {
-            "description": "Daily limit reached"
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
           }
         }
       }
     },
     "/v1/subjects/{code}/mcqs": {
       "get": {
-        "summary": "Paginated MCQs",
+        "summary": "Paginated MCQs (response includes per_page)",
         "security": [
           {
             "ApiKey": []
@@ -114,6 +150,7 @@
           {
             "name": "term",
             "in": "query",
+            "required": false,
             "schema": {
               "type": "string",
               "enum": [
@@ -126,17 +163,21 @@
           {
             "name": "page",
             "in": "query",
+            "required": false,
             "schema": {
               "type": "integer",
-              "default": 1
+              "default": 1,
+              "minimum": 1
             }
           },
           {
             "name": "per_page",
             "in": "query",
+            "required": false,
             "schema": {
               "type": "integer",
               "default": 50,
+              "minimum": 1,
               "maximum": 100
             }
           }
@@ -145,6 +186,9 @@
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "Missing/invalid params"
+          },
           "401": {
             "description": "Missing/invalid key"
           },
@@ -152,14 +196,14 @@
             "description": "Not found"
           },
           "429": {
-            "description": "Daily limit reached"
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
           }
         }
       }
     },
     "/v1/subjects/{code}/quiz": {
       "get": {
-        "summary": "Random quiz",
+        "summary": "Random subject quiz (default count 28)",
         "security": [
           {
             "ApiKey": []
@@ -178,6 +222,7 @@
           {
             "name": "term",
             "in": "query",
+            "required": false,
             "schema": {
               "type": "string",
               "enum": [
@@ -190,9 +235,11 @@
           {
             "name": "count",
             "in": "query",
+            "required": false,
             "schema": {
               "type": "integer",
               "default": 28,
+              "minimum": 1,
               "maximum": 50
             }
           }
@@ -201,6 +248,9 @@
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "Missing/invalid params"
+          },
           "401": {
             "description": "Missing/invalid key"
           },
@@ -208,14 +258,67 @@
             "description": "Not found"
           },
           "429": {
-            "description": "Daily limit reached"
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
+          }
+        }
+      }
+    },
+    "/v1/quiz": {
+      "get": {
+        "summary": "Mixed quiz from all subjects (default count 10)",
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "term",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "midterm",
+                "finalterm"
+              ],
+              "default": "midterm"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Missing/invalid params"
+          },
+          "401": {
+            "description": "Missing/invalid key"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "429": {
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
           }
         }
       }
     },
     "/v1/search": {
       "get": {
-        "summary": "Search in subject",
+        "summary": "Search in subject (q and subject both required)",
         "security": [
           {
             "ApiKey": []
@@ -228,7 +331,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Search text (required)"
           },
           {
             "name": "subject",
@@ -236,12 +340,38 @@
             "required": true,
             "schema": {
               "type": "string"
+            },
+            "example": "CS201",
+            "description": "Subject code (required; no global search)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 50
             }
           }
         ],
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "400": {
+            "description": "Missing/invalid params"
           },
           "401": {
             "description": "Missing/invalid key"
@@ -250,14 +380,14 @@
             "description": "Not found"
           },
           "429": {
-            "description": "Daily limit reached"
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
           }
         }
       }
     },
     "/v1/usage": {
       "get": {
-        "summary": "Own usage",
+        "summary": "Own usage (requests and records)",
         "security": [
           {
             "ApiKey": []
@@ -268,6 +398,9 @@
           "200": {
             "description": "OK"
           },
+          "400": {
+            "description": "Missing/invalid params"
+          },
           "401": {
             "description": "Missing/invalid key"
           },
@@ -275,7 +408,7 @@
             "description": "Not found"
           },
           "429": {
-            "description": "Daily limit reached"
+            "description": "Daily limit reached (5,000 requests/day or 50,000 records/day)"
           }
         }
       }
@@ -286,40 +419,6 @@
         "responses": {
           "200": {
             "description": "JavaScript"
-          }
-        }
-      }
-    },
-    "/v1/catalog": {
-      "get": {
-        "summary": "Catalog: all subjects, per-term counts, extraction examples",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/v1/quiz": {
-      "get": {
-        "summary": "Mixed quiz from all subjects",
-        "parameters": [
-          {
-            "name": "term",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "midterm",
-                "finalterm"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
           }
         }
       }
