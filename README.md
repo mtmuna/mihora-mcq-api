@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="MIHORA Tech" width="112"></p>
+
 # MIHORA MCQ API + Widget
 
 Free Virtual University MCQs for your own website, portal or app — **269,224 MCQs, 435 subjects**, midterm + finalterm.
