@@ -1,5 +1,5 @@
 # API Terms
-- Free tier: 500 requests/day/key. One key per person/site.
+- Free tier: 5,000 requests/day/key. One key per person/site.
 - Visible "Powered by MIHORA" credit linking to https://study.mihora.tech required wherever MCQs appear; widget credit must not be removed.
 - No bulk downloading, redistributing the full bank, or reselling raw data.
 - Keys may be revoked for abuse, quota evasion or attribution removal.

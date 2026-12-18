@@ -6,7 +6,7 @@ Free Virtual University MCQs for your own website, portal or app — **269,224 M
 
 **Live API:** https://mihora-mcq-api.hr-5aa.workers.dev
 **Docs:** https://study.mihora.tech/api/
-**Free tier:** 500 requests/day per API key. Get a key: sign up at https://study.mihora.tech/api/, set a password and verify your email with the code we send (one key per email, shown once — copy and save it). Lost key / higher limit: hr@mihora.tech.
+**Free tier:** 5,000 requests/day per API key. Get a key: sign up at https://study.mihora.tech/api/, set a password and verify your email with the code we send (one key per email, shown once — copy and save it). Lost key / higher limit: hr@mihora.tech.
 
 ## Embeddable widget (one script tag)
 

@@ -52,6 +52,6 @@ endpoint reference in [docs/API.md](API.md).
 
 ## Limits
 
-Free tier: 500 requests/day per API key. Visible "Powered by MIHORA"
+Free tier: 5,000 requests/day per API key. Visible "Powered by MIHORA"
 attribution linking to https://study.mihora.tech is required; no bulk
 downloading/redistributing the full bank, no reselling raw data.

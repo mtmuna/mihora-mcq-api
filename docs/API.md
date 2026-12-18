@@ -5,7 +5,7 @@ Free Virtual University (VU) MCQs for your own website, portal or app:
 
 - **Base URL:** `https://mihora-mcq-api.hr-5aa.workers.dev`
 - **Docs page:** https://study.mihora.tech/api/
-- **Free tier:** 500 requests/day per API key
+- **Free tier:** 5,000 requests/day per API key
 - **Get a free key:** sign up at https://study.mihora.tech/api/ — set a password, verify your email with the code we send, and your key is shown once on screen (copy and save it). One key per email. Lost key / higher limit: **hr@mihora.tech**
 
 The API always serves the live MIHORA data pool — there is no bundled or
@@ -27,7 +27,7 @@ No key or an invalid key returns `401`. CORS is open, so browser calls work.
 
 ## Rate limits
 
-- 500 requests/day per API key (free tier)
+- 5,000 requests/day per API key (free tier)
 - Rate headers on responses: `x-ratelimit-limit`, `x-ratelimit-remaining`
 - Check your own usage any time with `GET /v1/usage`
 
@@ -43,7 +43,7 @@ dashboard — see [AUTH.md](AUTH.md).
 Service status.
 
 ```json
-{ "ok": true, "api": "MIHORA MCQ API", "version": "v1", "freeDailyLimit": 500 }
+{ "ok": true, "api": "MIHORA MCQ API", "version": "v1", "freeDailyLimit": 5000 }
 ```
 
 ### `GET /v1/subjects`

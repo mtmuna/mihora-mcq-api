@@ -15,7 +15,7 @@ tag**. No build step, no framework needed.
 One tag gives access to **all 435 subjects** — students choose any subject (or mixed All Subjects) inside the widget. Optional `data-subject="CS201"` starts on a single subject.
 
 Get a free API key: email **hr@mihora.tech** with your name + site link
-(500 requests/day free).
+(5,000 requests/day free).
 
 ## Options
 
@@ -53,6 +53,6 @@ A static example page is in [`examples/widget.html`](../examples/widget.html).
 ## Troubleshooting
 
 - **"Could not load MCQs. Check API key."** — the `data-api-key` is missing,
-  wrong, or the daily quota (500/day) is used up. Check `GET /v1/usage`.
+  wrong, or the daily quota (5,000/day) is used up. Check `GET /v1/usage`.
 - **Wrong subject** — use the exact VU code, e.g. `CS201`, `MTH101`, `ENG101`.
   Browse all 435 codes via `GET /v1/subjects` (see [docs/API.md](API.md)).

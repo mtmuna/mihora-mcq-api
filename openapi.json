@@ -3,7 +3,7 @@
   "info": {
     "title": "MIHORA MCQ API",
     "version": "1.0.0",
-    "description": "Free VU MCQs, 269224 MCQs, 435 subjects. 500 requests/day/key. Attribution required.",
+    "description": "Free VU MCQs, 269224 MCQs, 435 subjects. 5,000 requests/day/key. Attribution required.",
     "contact": {
       "email": "hr@mihora.tech"
     }
